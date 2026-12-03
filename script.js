@@ -7,6 +7,115 @@
 
   var EMAIL = 'ims4386@daum.net';
 
+  /* ---------- 화면 언어 (<html lang> 기준) ---------- */
+  var LANG = (document.documentElement.getAttribute('lang') || 'ko').slice(0, 2);
+  var I18N = {
+    ko: {
+      menuOpen: '메뉴 열기', menuClose: '메뉴 닫기',
+      copied: '복사했습니다 — ', copyFail: '복사가 되지 않았습니다. 길게 눌러 직접 복사해 주세요.',
+      zoomAria: ' 사진 크게 보기', photoPending: '사진이 등록되면 눌러서 크게 보실 수 있습니다.', photoAlt: '납품실적 사진',
+      busyLabel: '접수 중…', submitLabel: '웹에서 바로 보내기', notSure: '품목 미정',
+      greeting: '안녕하세요, 아이엠에스에 인쇄 견적을 문의드립니다.',
+      fItem: '· 품목: ', fQty: '· 수량: ', fSize: '· 규격/사이즈: ', fDue: '· 희망 납기: ', fWho: '· 담당자/연락처: ', fMemo: '· 요청 사항:', thanks: '감사합니다.',
+      statusWho: '연락받으실 담당자와 연락처를 적어 주세요. 연락처가 있어야 견적을 안내드릴 수 있습니다.',
+      statusBusy: '견적 문의를 접수하는 중입니다… 잠시만 기다려 주세요.',
+      statusOk: '견적 문의가 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.',
+      statusTimeout: '연결이 지연되어 접수가 끝나지 않았습니다. 잠시 후 다시 시도하시거나, ‘이메일 앱으로’ 또는 ‘내용 복사’로 보내주세요.',
+      statusFail: '전송하지 못했습니다. 잠시 후 다시 시도하시거나, ‘이메일 앱으로’ 또는 ‘내용 복사’로 보내주세요.',
+      toastOk: '견적 문의가 접수되었습니다.',
+      toastMail: '메일 앱을 엽니다. 디자인 파일을 첨부해 보내주세요.',
+      toastCopy: '문의 내용을 복사했습니다.',
+      toastCopyFail: '복사가 되지 않았습니다. 직접 선택해 복사해 주세요.'
+    },
+    en: {
+      menuOpen: 'Open menu', menuClose: 'Close menu',
+      copied: 'Copied — ', copyFail: 'Could not copy. Press and hold to copy manually.',
+      zoomAria: ' — view photo larger', photoPending: 'Photos will be viewable here once uploaded.', photoAlt: 'Delivery photo',
+      busyLabel: 'Sending…', submitLabel: 'Send from this page', notSure: 'Not specified',
+      greeting: 'Hello, I would like a printing quote from IMS.',
+      fItem: '· Item: ', fQty: '· Quantity: ', fSize: '· Size: ', fDue: '· Required by: ', fWho: '· Contact: ', fMemo: '· Notes:', thanks: 'Thank you.',
+      statusWho: 'Please add the contact name and number so we can send you a quote.',
+      statusBusy: 'Sending your quote request… please wait a moment.',
+      statusOk: 'Your request has been received. We will contact you shortly.',
+      statusTimeout: 'The connection timed out. Please try again, or use “Email app” or “Copy details”.',
+      statusFail: 'The request could not be sent. Please try again, or use “Email app” or “Copy details”.',
+      toastOk: 'Your quote request has been received.',
+      toastMail: 'Opening your mail app. Please attach your design files.',
+      toastCopy: 'Request details copied.',
+      toastCopyFail: 'Could not copy. Please select and copy manually.'
+    },
+    ja: {
+      menuOpen: 'メニューを開く', menuClose: 'メニューを閉じる',
+      copied: 'コピーしました — ', copyFail: 'コピーできませんでした。長押しして直接コピーしてください。',
+      zoomAria: ' の写真を拡大表示', photoPending: '写真が登録されると、ここから拡大表示できます。', photoAlt: '納品実績の写真',
+      busyLabel: '送信中…', submitLabel: 'このページから送信', notSure: '品目未定',
+      greeting: 'こんにちは。IMS（アイエムエス）に印刷のお見積りを依頼します。',
+      fItem: '・品目: ', fQty: '・数量: ', fSize: '・サイズ: ', fDue: '・希望納期: ', fWho: '・ご担当者/連絡先: ', fMemo: '・ご要望:', thanks: 'よろしくお願いいたします。',
+      statusWho: 'ご担当者名とご連絡先をご記入ください。お見積りのご案内に必要です。',
+      statusBusy: 'お見積り依頼を送信しています…少々お待ちください。',
+      statusOk: 'お見積り依頼を受け付けました。確認のうえ、早めにご連絡いたします。',
+      statusTimeout: '通信が遅延し、送信が完了しませんでした。しばらくしてから再度お試しいただくか、「メールアプリで送る」「内容をコピー」をご利用ください。',
+      statusFail: '送信できませんでした。しばらくしてから再度お試しいただくか、「メールアプリで送る」「内容をコピー」をご利用ください。',
+      toastOk: 'お見積り依頼を受け付けました。',
+      toastMail: 'メールアプリを開きます。デザインデータを添付してお送りください。',
+      toastCopy: 'お問い合わせ内容をコピーしました。',
+      toastCopyFail: 'コピーできませんでした。直接選択してコピーしてください。'
+    },
+    fr: {
+      menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu',
+      copied: 'Copié — ', copyFail: 'Copie impossible. Appuyez longuement pour copier manuellement.',
+      zoomAria: ' — agrandir la photo', photoPending: 'Les photos s’afficheront ici dès leur mise en ligne.', photoAlt: 'Photo de livraison',
+      busyLabel: 'Envoi…', submitLabel: 'Envoyer depuis cette page', notSure: 'Non précisé',
+      greeting: 'Bonjour, je souhaite demander un devis d’impression à IMS.',
+      fItem: '· Produit : ', fQty: '· Quantité : ', fSize: '· Format : ', fDue: '· Délai souhaité : ', fWho: '· Contact : ', fMemo: '· Précisions :', thanks: 'Merci d’avance.',
+      statusWho: 'Merci d’indiquer le nom et le numéro de la personne à contacter pour vous adresser le devis.',
+      statusBusy: 'Envoi de votre demande de devis… veuillez patienter.',
+      statusOk: 'Votre demande a bien été reçue. Nous vous répondrons rapidement.',
+      statusTimeout: 'La connexion a expiré. Réessayez dans un instant ou utilisez « Application e-mail » ou « Copier le contenu ».',
+      statusFail: 'L’envoi a échoué. Réessayez dans un instant ou utilisez « Application e-mail » ou « Copier le contenu ».',
+      toastOk: 'Votre demande de devis a bien été reçue.',
+      toastMail: 'Ouverture de votre application e-mail. Merci de joindre vos fichiers.',
+      toastCopy: 'Demande copiée.',
+      toastCopyFail: 'Copie impossible. Sélectionnez et copiez manuellement.'
+    },
+    de: {
+      menuOpen: 'Menü öffnen', menuClose: 'Menü schließen',
+      copied: 'Kopiert — ', copyFail: 'Kopieren nicht möglich. Zum manuellen Kopieren lange drücken.',
+      zoomAria: ' – Foto vergrößern', photoPending: 'Fotos erscheinen hier, sobald sie hochgeladen sind.', photoAlt: 'Lieferfoto',
+      busyLabel: 'Wird gesendet …', submitLabel: 'Direkt hier senden', notSure: 'Nicht angegeben',
+      greeting: 'Guten Tag, ich möchte ein Druckangebot von IMS anfragen.',
+      fItem: '· Produkt: ', fQty: '· Menge: ', fSize: '· Format: ', fDue: '· Wunschtermin: ', fWho: '· Ansprechpartner: ', fMemo: '· Anmerkungen:', thanks: 'Vielen Dank.',
+      statusWho: 'Bitte Name und Telefonnummer der Kontaktperson angeben, damit wir das Angebot senden können.',
+      statusBusy: 'Ihre Anfrage wird gesendet … einen Moment bitte.',
+      statusOk: 'Ihre Anfrage ist eingegangen. Wir melden uns kurzfristig.',
+      statusTimeout: 'Die Verbindung hat zu lange gedauert. Bitte erneut versuchen oder „E-Mail-App“ bzw. „Inhalt kopieren“ nutzen.',
+      statusFail: 'Senden fehlgeschlagen. Bitte erneut versuchen oder „E-Mail-App“ bzw. „Inhalt kopieren“ nutzen.',
+      toastOk: 'Ihre Angebotsanfrage ist eingegangen.',
+      toastMail: 'E-Mail-App wird geöffnet. Bitte Design-Dateien anhängen.',
+      toastCopy: 'Anfrage kopiert.',
+      toastCopyFail: 'Kopieren nicht möglich. Bitte manuell markieren und kopieren.'
+    },
+    es: {
+      menuOpen: 'Abrir menú', menuClose: 'Cerrar menú',
+      copied: 'Copiado — ', copyFail: 'No se pudo copiar. Mantén pulsado para copiar manualmente.',
+      zoomAria: ' — ampliar foto', photoPending: 'Las fotos se mostrarán aquí cuando se suban.', photoAlt: 'Foto de entrega',
+      busyLabel: 'Enviando…', submitLabel: 'Enviar desde esta página', notSure: 'Sin especificar',
+      greeting: 'Hola, quisiera solicitar un presupuesto de impresión a IMS.',
+      fItem: '· Producto: ', fQty: '· Cantidad: ', fSize: '· Formato: ', fDue: '· Fecha deseada: ', fWho: '· Contacto: ', fMemo: '· Observaciones:', thanks: 'Gracias.',
+      statusWho: 'Indica el nombre y el teléfono de contacto para poder enviarte el presupuesto.',
+      statusBusy: 'Enviando tu solicitud… un momento.',
+      statusOk: 'Hemos recibido tu solicitud. Te contactaremos en breve.',
+      statusTimeout: 'La conexión tardó demasiado. Inténtalo de nuevo o usa «Aplicación de correo» o «Copiar contenido».',
+      statusFail: 'No se pudo enviar. Inténtalo de nuevo o usa «Aplicación de correo» o «Copiar contenido».',
+      toastOk: 'Hemos recibido tu solicitud de presupuesto.',
+      toastMail: 'Abriendo tu aplicación de correo. Adjunta los archivos de diseño.',
+      toastCopy: 'Solicitud copiada.',
+      toastCopyFail: 'No se pudo copiar. Selecciona y copia manualmente.'
+    }
+  };
+  var T = I18N[LANG] || I18N.ko;
+  function t(key) { return T[key] || I18N.ko[key] || ''; }
+
   /* ---------- 토스트 ---------- */
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
@@ -37,7 +146,7 @@
     document.body.classList.toggle('nav-open', open);
     if (navToggle) {
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      navToggle.setAttribute('aria-label', open ? t('menuClose') : t('menuOpen'));
     }
   }
 
@@ -129,11 +238,11 @@
     btn.addEventListener('click', function () {
       var value = btn.getAttribute('data-copy') || '';
       copyText(value).then(function () {
-        toast('복사했습니다 — ' + value);
+        toast(t('copied') + value);
         btn.classList.add('is-done');
         setTimeout(function () { btn.classList.remove('is-done'); }, 1400);
       }).catch(function () {
-        toast('복사가 되지 않았습니다. 길게 눌러 직접 복사해 주세요.');
+        toast(t('copyFail'));
       });
     });
   });
@@ -160,7 +269,7 @@
       card.classList.add('is-zoomable');
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
-      if (title) card.setAttribute('aria-label', title.textContent + ' 사진 크게 보기');
+      if (title) card.setAttribute('aria-label', title.textContent + t('zoomAria'));
     });
 
     function applyFilter(filter) {
@@ -203,7 +312,7 @@
       var title = card.querySelector('h3');
       if (lbImg && img) {
         lbImg.src = img.getAttribute('src');
-        lbImg.alt = img.getAttribute('alt') || (title ? title.textContent : '납품실적 사진');
+        lbImg.alt = img.getAttribute('alt') || (title ? title.textContent : t('photoAlt'));
       }
       if (lbCaption) lbCaption.textContent = title ? title.textContent : '';
       if (lbCount) lbCount.textContent = list.length > 1 ? (lbIndex + 1) + ' / ' + list.length : '';
@@ -237,7 +346,7 @@
       if (!card) return;
       var idx = photoCards().indexOf(card);
       if (idx === -1) {
-        toast('사진이 등록되면 눌러서 크게 보실 수 있습니다.');
+        toast(t('photoPending'));
         return;
       }
       openLightbox(idx);
@@ -321,29 +430,29 @@
     if (!submitBtn) return;
     submitBtn.disabled = busy;
     submitBtn.setAttribute('aria-busy', busy ? 'true' : 'false');
-    if (submitLabel) submitLabel.textContent = busy ? '접수 중…' : '웹에서 바로 보내기';
+    if (submitLabel) submitLabel.textContent = busy ? t('busyLabel') : t('submitLabel');
   }
 
   function buildBody() {
     var lines = [
-      '안녕하세요, 아이엠에스에 인쇄 견적을 문의드립니다.',
+      t('greeting'),
       '',
-      '· 품목: ' + (val('qItem') || '-'),
-      '· 수량: ' + (val('qQty') || '-'),
-      '· 규격/사이즈: ' + (val('qSize') || '-'),
-      '· 희망 납기: ' + (val('qDue') || '-'),
-      '· 담당자/연락처: ' + (val('qWho') || '-')
+      t('fItem') + (val('qItem') || '-'),
+      t('fQty') + (val('qQty') || '-'),
+      t('fSize') + (val('qSize') || '-'),
+      t('fDue') + (val('qDue') || '-'),
+      t('fWho') + (val('qWho') || '-')
     ];
     var memo = val('qMemo');
     if (memo) {
-      lines.push('', '· 요청 사항:', memo);
+      lines.push('', t('fMemo'), memo);
     }
-    lines.push('', '감사합니다.');
+    lines.push('', t('thanks'));
     return lines.join('\n');
   }
 
   function buildPayload() {
-    var item = val('qItem') || '품목 미정';
+    var item = val('qItem') || t('notSure');
     return {
       _subject: '[아이엠에스 홈페이지] 견적 문의 - ' + item,
       _template: 'table',
@@ -360,7 +469,7 @@
   }
 
   function buildMailtoUrl() {
-    var subject = '[아이엠에스] 인쇄 견적 문의 — ' + (val('qItem') || '품목 미정');
+    var subject = '[아이엠에스] 인쇄 견적 문의 — ' + (val('qItem') || t('notSure'));
     return 'mailto:' + EMAIL +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(buildBody());
@@ -372,11 +481,11 @@
 
     if (!val('qWho')) {
       showWhoError();
-      setStatus('error', '연락받으실 담당자와 연락처를 적어 주세요. 연락처가 있어야 견적을 안내드릴 수 있습니다.');
+      setStatus('error', t('statusWho'));
       return;
     }
     clearWhoError();
-    setStatus('busy', '견적 문의를 접수하는 중입니다… 잠시만 기다려 주세요.');
+    setStatus('busy', t('statusBusy'));
     setBusy(true);
     if (actionsEl) actionsEl.classList.remove('is-hint');
 
@@ -414,17 +523,15 @@
     }).then(function () {
       if (timer) clearTimeout(timer);
       setBusy(false);
-      setStatus('success', '견적 문의가 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.');
-      toast('견적 문의가 접수되었습니다.');
+      setStatus('success', t('statusOk'));
+      toast(t('toastOk'));
       form.reset();
       clearWhoError();
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       setBusy(false);
       var timedOut = err && err.name === 'AbortError';
-      setStatus('error', timedOut
-        ? '연결이 지연되어 접수가 끝나지 않았습니다. 잠시 후 다시 시도하시거나, ‘이메일 앱으로’ 또는 ‘내용 복사’로 보내주세요.'
-        : '전송하지 못했습니다. 잠시 후 다시 시도하시거나, ‘이메일 앱으로’ 또는 ‘내용 복사’로 보내주세요.');
+      setStatus('error', timedOut ? t('statusTimeout') : t('statusFail'));
       if (actionsEl) actionsEl.classList.add('is-hint');
     });
   });
@@ -434,7 +541,7 @@
     mailQuote.addEventListener('click', function () {
       if (val('qWho')) clearWhoError();
       window.location.href = buildMailtoUrl();
-      toast('메일 앱을 엽니다. 디자인 파일을 첨부해 보내주세요.');
+      toast(t('toastMail'));
     });
   }
 
@@ -442,9 +549,9 @@
   if (copyQuote) {
     copyQuote.addEventListener('click', function () {
       copyText(buildBody()).then(function () {
-        toast('문의 내용을 복사했습니다.');
+        toast(t('toastCopy'));
       }).catch(function () {
-        toast('복사가 되지 않았습니다. 직접 선택해 복사해 주세요.');
+        toast(t('toastCopyFail'));
       });
     });
   }

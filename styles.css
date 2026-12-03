@@ -160,6 +160,64 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn--store .icon { color: var(--green-d); }
 .btn--store:hover { --btn-bg: #DBF2E2; border-color: var(--green); box-shadow: var(--shadow); }
 
+/* ---------- 2-1. 언어 선택 바 ---------- */
+.lang-bar {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.lang-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 34px;
+}
+.lang-bar__brand {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lang-switch { display: flex; align-items: center; gap: 2px; flex: none; }
+.lang-switch__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1;
+  color: #6A7190;
+  text-decoration: none;
+  transition: color .18s, background-color .18s;
+}
+.lang-switch__link:hover { color: var(--navy); background: #fff; }
+.lang-switch__link.is-active { color: #fff; background: var(--navy); }
+
+@media (max-width: 720px) {
+  .lang-bar__inner { justify-content: center; min-height: 36px; padding: 0 16px; }
+  .lang-bar__brand { display: none; }
+  .lang-switch { gap: 4px; }
+  .lang-switch__link { min-width: 36px; height: 24px; font-size: 11px; }
+}
+
+/* ---------- 2-2. 한국어 이외 페이지 조정 (라틴 문자 메뉴·제목이 길어짐) ---------- */
+html:not([lang="ko"]) .nav__list a { padding: 9px 12px; font-size: 14.5px; }
+html:not([lang="ko"]) .hero__title { font-size: clamp(32px, 4.2vw, 48px); letter-spacing: -.02em; }
+html:not([lang="ko"]) .hero__title .nowrap { white-space: normal; }
+
+@media (max-width: 900px) {
+  html:not([lang="ko"]) .nav__list a { padding: 14px 12px; font-size: 16px; }
+  html:not([lang="ko"]) .hero__title { font-size: clamp(30px, 6vw, 40px); }
+}
+
 /* ---------- 3. 헤더 ---------- */
 .site-header {
   position: sticky;
@@ -1518,7 +1576,7 @@ body.is-locked { overflow: hidden; }
 @media print {
   .site-header, .nav-toggle, .hero__visual, .b2b-note .btn,
   .store-note__btn, .works__toolbar, .works__cta .btn, .lightbox,
-  .map-frame, .quote-form__actions, .footer-top, .skip-link { display: none !important; }
+  .map-frame, .quote-form__actions, .footer-top, .skip-link, .lang-bar { display: none !important; }
   body { color: #000; }
   .section, .hero { padding: 24px 0; }
   .section--dark, .site-footer { background: #fff !important; color: #000 !important; }
