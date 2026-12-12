@@ -1582,3 +1582,28 @@ body.is-locked { overflow: hidden; }
   .section--dark, .site-footer { background: #fff !important; color: #000 !important; }
   .section__head--light .section__title { color: #000; }
 }
+
+/* IMS wire-tag focus | 2026-12-12 */
+:root { --green:#157938; --green-d:#11632d; --muted:#596279; }
+:focus-visible {outline:3px solid #1465a8;outline-offset:4px}
+.hero__title .nowrap{white-space:normal}
+.hero__title{overflow-wrap:anywhere;text-wrap:balance}
+.hero__lead{max-width:64ch}
+.lang-switch__link{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center}
+.ims-feature{background:#f1f4f8;border-top:1px solid #dce3ec;border-bottom:1px solid #dce3ec}
+.ims-feature__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ims-feature__kicker{font-weight:800;letter-spacing:.10em;font-size:.8rem;color:#155c44;margin-bottom:10px}
+.ims-feature h2{font-size:clamp(1.8rem,4vw,3.1rem);margin-bottom:14px;letter-spacing:-.035em}
+.ims-feature__list{display:grid;gap:14px;margin:24px 0}
+.ims-feature__list>div{border-left:3px solid #157938;padding:4px 0 4px 15px}
+.ims-feature__list dt{font-weight:800;color:var(--ink);margin-bottom:3px}
+.ims-feature__list dd{margin:0}
+.ims-feature__figure{margin:0;border-radius:24px;overflow:hidden;background:#172342;color:#fff;box-shadow:0 18px 45px #101b3620}
+.ims-feature__figure img{width:100%;height:auto}
+.ims-feature__figure figcaption{padding:14px 20px;font-size:.85rem;color:#e5ecf5;background:#172342}
+.ims-feature__actions{display:flex;flex-wrap:wrap;gap:10px}
+.ims-feature__actions a{white-space:normal;min-height:44px;text-align:center}
+.ims-history{margin:16px 0!important;padding:15px 18px;border-left:3px solid #157938;background:#f3f6f8;color:#273650;font-weight:650}
+.ims-photo-note{color:#566175;margin-top:14px}
+@media(max-width:760px){.ims-feature__grid{grid-template-columns:1fr}.ims-feature__actions a{width:100%}.lang-switch__link{min-width:40px;min-height:40px}.hero__title{font-size:clamp(1.9rem,7vw,3.1rem)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ims-feature *{transition:none!important;animation:none!important}}
