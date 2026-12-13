@@ -477,14 +477,16 @@ html:not([lang="ko"]) .hero__title .nowrap { white-space: normal; }
   color: var(--text);
 }
 .hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 12px;
+  max-width: 552px;
   margin-top: 34px;
 }
-.hero__actions .btn--primary { padding-left: 26px; padding-right: 26px; }
-.hero__actions .btn--ghost { padding-left: 6px; }
+.hero__actions .btn { width: 100%; padding-left: 16px; padding-right: 16px; }
+.hero__actions .btn--primary { padding-left: 20px; padding-right: 20px; }
+.hero__actions .btn--ghost { padding-left: 10px; padding-right: 10px; }
+.hero__actions .btn--ghost:hover { box-shadow: none; }
 
 .hero__stats {
   display: grid;
@@ -1884,9 +1886,8 @@ body.is-locked { overflow: hidden; }
 
   .hero__title { font-size: clamp(30px, 8.2vw, 40px); }
   .hero__lead { font-size: 15.5px; margin-top: 20px; }
-  .hero__actions { gap: 8px; margin-top: 26px; }
-  .hero__actions .btn { flex: 1 1 100%; }
-  .hero__actions .btn--ghost { flex: 0 0 auto; }
+  .hero__actions { grid-template-columns: 1fr; gap: 8px; margin-top: 26px; max-width: none; }
+  .hero__actions .btn--ghost { justify-self: start; width: auto; padding-left: 6px; }
   .hero__stats { grid-template-columns: 1fr 1fr; row-gap: 0; }
   .stat { padding: 0 16px; }
   .stat:nth-child(3) {
