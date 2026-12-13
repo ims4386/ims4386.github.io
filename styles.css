@@ -371,9 +371,9 @@ html:not([lang="ko"]) .nav__list a { font-size: 13.5px; padding: 8px 9px; }
 /* headline lengths differ by language: keep every title inside two lines */
 html:not([lang="ko"]) .hero__title { font-size: clamp(30px, 3.5vw, 45px); letter-spacing: -.036em; }
 html[lang="ja"] .hero__title { font-size: clamp(31px, 3.9vw, 47px); }
-html[lang="de"] .hero__title { font-size: clamp(27px, 3.05vw, 39px); letter-spacing: -.03em; }
-html[lang="fr"] .hero__title { font-size: clamp(26px, 2.95vw, 38px); letter-spacing: -.028em; }
-html[lang="es"] .hero__title { font-size: clamp(27px, 3.05vw, 39px); }
+html[lang="de"] .hero__title { font-size: clamp(26px, 2.82vw, 36px); letter-spacing: -.028em; }
+html[lang="fr"] .hero__title { font-size: clamp(25px, 2.75vw, 35px); letter-spacing: -.026em; }
+html[lang="es"] .hero__title { font-size: clamp(26px, 2.82vw, 36px); }
 html:not([lang="ko"]) .hero__title .nowrap { white-space: normal; }
 
 @media (max-width: 1240px) {
