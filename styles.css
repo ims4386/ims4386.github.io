@@ -1962,6 +1962,10 @@ body.is-locked { overflow: hidden; }
   .spec__badge { font-size: 9.5px; padding: 6px 10px; }
 }
 
+@media (max-width: 460px) {
+  .brand__tagline { display: none; }
+}
+
 @media (max-width: 400px) {
   .brand__logo { height: 34px; }
   .hero__title { font-size: 28px; }
