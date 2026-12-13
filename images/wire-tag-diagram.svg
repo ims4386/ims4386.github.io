@@ -1,1 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 570"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172342"/><stop offset="1" stop-color="#31476a"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="15" stdDeviation="15" flood-opacity=".25"/></filter></defs><rect width="720" height="570" fill="url(#bg)"/><g fill="none" stroke="#8399b4" opacity=".25"><path d="M40 90H680M40 160H680M40 230H680M40 300H680M40 370H680M40 440H680M100 35V535M200 35V535M300 35V535M400 35V535M500 35V535M600 35V535"/></g><g transform="translate(65 90) rotate(-10 240 190)" filter="url(#s)"><path d="M120 65H445L510 125V320H120Z" fill="#e6d8b7" stroke="#d5c49c" stroke-width="3"/><circle cx="475" cy="147" r="13" fill="#263853" stroke="#b0a383" stroke-width="4"/><path d="M475 147C550 20 650 15 585 130C545 198 500 170 475 147" fill="none" stroke="#cbd5df" stroke-width="7" stroke-linecap="round"/><path d="M151 100H332M151 123H290" stroke="#1d3652" stroke-width="8" stroke-linecap="round"/><path d="M151 167H430V285H151Z M151 207H430M151 246H430M245 167V285" fill="none" stroke="#52616d" stroke-width="3"/><rect x="151" y="151" width="38" height="8" fill="#e4007e"/><rect x="189" y="151" width="38" height="8" fill="#1e9be6"/><rect x="227" y="151" width="38" height="8" fill="#eeb92b"/><rect x="265" y="151" width="38" height="8" fill="#263853"/></g><g fill="#dce8f6" font-family="Arial,sans-serif"><text x="42" y="48" font-size="15" letter-spacing="4">IMS / PRODUCT DIAGRAM</text><text x="42" y="522" font-size="16" letter-spacing="2">WIRE · HOLE · PRINT · SUBSTRATE</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-labelledby="wtTitle wtDesc">
+  <title id="wtTitle">Industrial wire tag — technical drawing</title>
+  <desc id="wtDesc">Technical drawing of a 40 by 70 millimetre wire-attached tag showing the wire, eyelet, two-sided print area and substrate, with numbered callouts.</desc>
+  <defs>
+    <filter id="tagShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FDFCF8"/>
+      <stop offset="1" stop-color="#EFEDE4"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- blueprint grid -->
+  <rect x="0" y="0" width="720" height="560" fill="url(#grid)"/>
+
+  <!-- ===== wire ===== -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M350 168 C341 155 359 146 350 133 C341 120 359 111 350 98 C341 85 359 76 350 63"
+          stroke="#E2E8F0" stroke-width="3" stroke-opacity="0.95"/>
+    <path d="M350 168 C359 155 341 146 350 133 C359 120 341 111 350 98 C359 85 341 76 350 63"
+          stroke="#94A3B8" stroke-width="1.6" stroke-opacity="0.9"/>
+    <path d="M350 63 C324 44 324 22 350 18 C376 22 376 44 350 63"
+          stroke="#E2E8F0" stroke-width="3"/>
+    <path d="M350 63 C330 46 330 26 350 24 C370 26 370 46 350 63"
+          stroke="#64748B" stroke-width="1.4"/>
+  </g>
+
+  <!-- ===== tag body ===== -->
+  <g filter="url(#tagShadow)">
+    <rect x="250" y="128" width="200" height="350" rx="7" fill="url(#paperGrad)"/>
+  </g>
+  <rect x="250" y="128" width="200" height="350" rx="7" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- print area -->
+  <rect x="274" y="214" width="152" height="228" fill="none" stroke="#0D6E4E" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+
+  <!-- print content -->
+  <g fill="#13203A" font-family="Helvetica, Arial, sans-serif">
+    <text x="290" y="252" font-size="19" font-weight="bold" letter-spacing="2">IMS</text>
+    <text x="290" y="274" font-size="9.5" letter-spacing="1.6" fill="#3B4A63">INDUSTRIAL TAG</text>
+    <rect x="290" y="286" width="120" height="1" fill="#94A3B8"/>
+    <text x="290" y="306" font-size="8.5" letter-spacing="1.2" fill="#3B4A63">LOT 24-118</text>
+    <text x="290" y="322" font-size="8.5" letter-spacing="1.2" fill="#3B4A63">PART A-2041</text>
+    <text x="290" y="338" font-size="8.5" letter-spacing="1.2" fill="#3B4A63">QTY 1,000 EA</text>
+  </g>
+  <!-- barcode -->
+  <g fill="#13203A">
+    <rect x="290" y="356" width="2" height="34"/><rect x="295" y="356" width="1" height="34"/>
+    <rect x="299" y="356" width="3" height="34"/><rect x="306" y="356" width="1" height="34"/>
+    <rect x="310" y="356" width="2" height="34"/><rect x="315" y="356" width="4" height="34"/>
+    <rect x="322" y="356" width="1" height="34"/><rect x="326" y="356" width="2" height="34"/>
+    <rect x="331" y="356" width="1" height="34"/><rect x="335" y="356" width="3" height="34"/>
+    <rect x="341" y="356" width="1" height="34"/><rect x="345" y="356" width="2" height="34"/>
+    <rect x="350" y="356" width="4" height="34"/><rect x="357" y="356" width="1" height="34"/>
+    <rect x="361" y="356" width="2" height="34"/><rect x="366" y="356" width="3" height="34"/>
+    <rect x="372" y="356" width="1" height="34"/><rect x="376" y="356" width="2" height="34"/>
+    <rect x="381" y="356" width="4" height="34"/><rect x="388" y="356" width="1" height="34"/>
+    <rect x="392" y="356" width="2" height="34"/><rect x="397" y="356" width="3" height="34"/>
+    <rect x="403" y="356" width="1" height="34"/><rect x="407" y="356" width="2" height="34"/>
+  </g>
+
+  <!-- CMYK strip -->
+  <g>
+    <rect x="290" y="404" width="14" height="10" fill="#0098D4"/>
+    <rect x="306" y="404" width="14" height="10" fill="#D9156F"/>
+    <rect x="322" y="404" width="14" height="10" fill="#F2C300"/>
+    <rect x="338" y="404" width="14" height="10" fill="#10151F"/>
+    <text x="358" y="413" font-size="7.5" letter-spacing="1.6" fill="#3B4A63" font-family="Helvetica, Arial, sans-serif">CMYK</text>
+  </g>
+  <text x="290" y="432" font-size="7" letter-spacing="1.4" fill="#6B7789" font-family="Helvetica, Arial, sans-serif">DOUBLE-SIDED PRINT</text>
+
+  <!-- eyelet -->
+  <circle cx="350" cy="178" r="13" fill="#C8A96A" stroke="#8C7A4E" stroke-width="1.2"/>
+  <circle cx="350" cy="178" r="6.5" fill="#0F172A"/>
+
+  <!-- ===== dimension lines ===== -->
+  <g stroke="#64748B" stroke-width="1" fill="none">
+    <path d="M250 128 H216 M250 478 H216"/>
+    <path d="M228 128 V478"/>
+    <path d="M224 132 L228 128 L232 132 M224 474 L228 478 L232 474"/>
+    <path d="M250 502 H450 M250 486 V510 M450 486 V510"/>
+    <path d="M254 498 L250 502 L254 506 M446 498 L450 502 L446 506"/>
+  </g>
+  <text transform="translate(214 303) rotate(-90)" text-anchor="middle" font-size="10.5" letter-spacing="1.6"
+        fill="#CBD5E1" font-family="Helvetica, Arial, sans-serif">70 mm</text>
+  <text x="350" y="524" text-anchor="middle" font-size="10.5" letter-spacing="1.6"
+        fill="#CBD5E1" font-family="Helvetica, Arial, sans-serif">40 mm</text>
+
+  <!-- ===== callouts ===== -->
+  <g stroke="#86BFA9" stroke-width="1" stroke-opacity="0.7" fill="none">
+    <path d="M352 74 H474"/>
+    <path d="M364 178 H474"/>
+    <path d="M427 300 H474"/>
+    <path d="M427 420 H474"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="middle">
+    <circle cx="488" cy="74" r="11" fill="#0D6E4E" stroke="#86BFA9" stroke-width="1"/>
+    <text x="488" y="78" fill="#FFFFFF">1</text>
+    <circle cx="488" cy="178" r="11" fill="#0D6E4E" stroke="#86BFA9" stroke-width="1"/>
+    <text x="488" y="182" fill="#FFFFFF">2</text>
+    <circle cx="488" cy="300" r="11" fill="#0D6E4E" stroke="#86BFA9" stroke-width="1"/>
+    <text x="488" y="304" fill="#FFFFFF">3</text>
+    <circle cx="488" cy="420" r="11" fill="#0D6E4E" stroke="#86BFA9" stroke-width="1"/>
+    <text x="488" y="424" fill="#FFFFFF">4</text>
+  </g>
+
+  <!-- figure label -->
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="40" y="46" font-size="9.5" letter-spacing="3.2" fill="#7F8DA3">FIG. 01 — WIRE TAG</text>
+    <text x="40" y="66" font-size="9" letter-spacing="1.8" fill="#4C5A70">IMS / INDUSTRIAL IDENTIFICATION</text>
+    <text x="680" y="530" text-anchor="end" font-size="8.5" letter-spacing="1.6" fill="#4C5A70">DIMENSIONS IN mm</text>
+  </g>
+</svg>
