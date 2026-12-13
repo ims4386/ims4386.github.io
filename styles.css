@@ -528,7 +528,7 @@ html:not([lang="ko"]) .hero__title .nowrap { white-space: normal; }
 }
 .spec__sheet {
   position: absolute;
-  inset: 0;
+  inset: 0 0 30px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -544,6 +544,7 @@ html:not([lang="ko"]) .hero__title .nowrap { white-space: normal; }
 }
 .spec__card {
   position: relative;
+  z-index: 1;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -673,6 +674,8 @@ html:not([lang="ko"]) .hero__title .nowrap { white-space: normal; }
   transform: rotate(-4deg);
 }
 .spec__caption {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
