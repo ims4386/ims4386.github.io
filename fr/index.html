@@ -176,11 +176,22 @@
             </div>
             <div class="spec__visual">
               <svg class="spec__tag" viewBox="0 0 260 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M130 72q-4-4 0-8q4-4 0-8q-4-4 0-8q4-4 0-8q-4-4 0-8q4-4 0-8q-4-4 0-8q4-4 0-8" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M130 72q4-4 0-8q-4-4 0-8q4-4 0-8q-4-4 0-8q4-4 0-8q-4-4 0-8q4-4 0-8q-4-4 0-8" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round"/>
+                <defs>
+                  <radialGradient id="wtPatchHero" cx="36%" cy="28%" r="78%">
+                    <stop offset="0" stop-color="#F8F1E1"/>
+                    <stop offset=".55" stop-color="#E5D6B5"/>
+                    <stop offset="1" stop-color="#CFBA90"/>
+                  </radialGradient>
+                  <linearGradient id="wtEyeletHero" x1=".1" y1="0" x2=".9" y2="1">
+                    <stop offset="0" stop-color="#F0DEB0"/>
+                    <stop offset=".45" stop-color="#C8A96A"/>
+                    <stop offset="1" stop-color="#8A7644"/>
+                  </linearGradient>
+                  <filter id="wtPatchHeroSh" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="0" dy=".7" stdDeviation=".9" flood-color="#5A4520" flood-opacity=".38"/>
+                  </filter>
+                </defs>
                 <rect x="88" y="58" width="84" height="132" rx="4" fill="#FDFCF8" stroke="#D8DEE8"/>
-                <circle cx="130" cy="76" r="6.4" fill="#C8A96A" stroke="#8C7A4E" stroke-width=".8"/>
-                <circle cx="130" cy="76" r="2.8" fill="#1B2638"/>
                 <text x="101" y="100" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" letter-spacing="1.4" fill="#13203A">IMS</text>
                 <path d="M101 106h58" stroke="#B6C0CE" stroke-width="1"/>
                 <text x="101" y="118" font-family="Helvetica, Arial, sans-serif" font-size="5.4" letter-spacing="1" fill="#4B5A72">LOT 24-118</text>
@@ -192,6 +203,13 @@
                 <text x="136" y="169" font-family="Helvetica, Arial, sans-serif" font-size="4.6" letter-spacing="1" fill="#6B7789">CMYK</text>
                 <path d="M74 58v132M70 62l4-4 4 4M70 186l4 4 4-4" stroke="#C3CCD8" stroke-width=".8"/>
                 <path d="M88 197h84M88 193v8M172 193v8" stroke="#C3CCD8" stroke-width=".8"/>
+                <circle cx="130" cy="76" r="12.2" fill="url(#wtPatchHero)" stroke="#B79F73" stroke-width=".6" filter="url(#wtPatchHeroSh)"/>
+                <circle cx="130" cy="76" r="12.2" fill="none" stroke="#FFFDF6" stroke-opacity=".45" stroke-width=".4"/>
+                <path d="M130 78q-3.4-3.5 0-7q3.4-3.5 0-7q-3.4-3.5 0-7q3.4-3.5 0-7q-3.4-3.5 0-7q3.4-3.5 0-7q-3.4-3.5 0-7q3.4-3.5 0-7" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M130 78q3.4-3.5 0-7q-3.4-3.5 0-7q3.4-3.5 0-7q-3.4-3.5 0-7q3.4-3.5 0-7q-3.4-3.5 0-7q3.4-3.5 0-7q-3.4-3.5 0-7" stroke="#94A3B8" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="130" cy="76" r="7.4" fill="url(#wtEyeletHero)" stroke="#7C6A3C" stroke-width=".65"/>
+                <circle cx="130" cy="76" r="5.1" fill="none" stroke="#F6E7C2" stroke-opacity=".55" stroke-width=".5"/>
+                <circle cx="130" cy="76" r="3.9" fill="#1B2638"/>
               </svg>
               <div class="spec__cmyk"><i></i><i></i><i></i><i></i><span>CMYK</span></div>
             </div>
@@ -199,7 +217,7 @@
               <div><dt>SIZE</dt><dd>40 × 70 mm</dd></div>
               <div><dt>STOCK</dt><dd>300 g art card</dd></div>
               <div><dt>PRINT</dt><dd>2 sides · 2 colours</dd></div>
-              <div><dt>EYELET</dt><dd>Ø 4.5 mm</dd></div>
+              <div><dt>EYELET</dt><dd>Paper patch · Ø 4.5 mm</dd></div>
               <div><dt>WIRE</dt><dd>Ø 0.6 mm · 150 mm</dd></div>
             </dl>
             <div class="spec__foot">
@@ -231,9 +249,9 @@
       <div class="wt__showcase">
         <figure class="wt__diagram">
           <div class="wt__diagram-frame">
-            <img src="/images/wire-tag-diagram.svg" width="720" height="560" alt="Schéma technique d’une étiquette industrielle à fil : fil, œillet, zone d’impression et support" loading="lazy" decoding="async">
+            <img src="/images/wire-tag-diagram.svg?v=20261213" width="720" height="560" alt="Schéma technique d’une étiquette industrielle à fil : fil, renfort papier, œillet, zone d’impression et support" loading="lazy" decoding="async">
           </div>
-          <figcaption>① fil ② œillet ③ zone d’impression (recto ou recto-verso) ④ support — les cotes sont indicatives ; les spécifications finales sont arrêtées lors de la consultation.</figcaption>
+          <figcaption>① fil ② renfort papier &amp; œillet ③ zone d’impression (recto ou recto-verso) ④ support — les cotes sont indicatives ; les spécifications finales sont arrêtées lors de la consultation.</figcaption>
         </figure>
 
         <div class="wt__applications">
@@ -275,8 +293,8 @@
           </div>
           <div class="wt__spec">
             <span class="wt__spec-icon"><svg class="icon" aria-hidden="true"><use href="#i-eyelet"></use></svg></span>
-            <dt>Perforation</dt>
-            <dd>Œillet renforcé ou simple trou, position et diamètre calculés pour que le fil ne déchire pas le support.</dd>
+            <dt>Renfort · œillet</dt>
+            <dd>Position et diamètre du trou, avec pastille de renfort papier et œillet métallique autour du trou pour que le fil ne déchire pas le support.</dd>
           </div>
           <div class="wt__spec">
             <span class="wt__spec-icon"><svg class="icon" aria-hidden="true"><use href="#i-wire"></use></svg></span>
