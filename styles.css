@@ -220,6 +220,30 @@ html[lang="fr"] .hero__title { font-size: clamp(26px, 4vw, 30px); }
 html[lang="es"] .hero__title { font-size: clamp(28px, 4.6vw, 34px); }
 html:not([lang="ko"]) .hero__title .nowrap { white-space: normal; }
 
+/* 번역 메뉴는 항목 이름이 길어, 본문 폭이 줄어드는 1160px 이하에서는 접이식 메뉴로 전환 */
+@media (max-width: 1160px) {
+  html:not([lang="ko"]) .nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 12px 16px 20px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 40px rgba(15, 20, 48, .10);
+    display: none;
+  }
+  html:not([lang="ko"]) body.nav-open .nav { display: block; }
+  html:not([lang="ko"]) .nav__list { flex-direction: column; align-items: stretch; gap: 2px; }
+  html:not([lang="ko"]) .nav__list a { padding: 14px 12px; font-size: 16px; border-radius: 10px; }
+  html:not([lang="ko"]) .nav__list a::after { display: none; }
+  html:not([lang="ko"]) .nav__list a:hover,
+  html:not([lang="ko"]) .nav__list a.is-active { background: var(--soft); }
+  html:not([lang="ko"]) .nav-toggle { display: inline-flex; }
+  html:not([lang="ko"]) .header-actions { margin-left: auto; }
+}
+
 @media (max-width: 900px) {
   html:not([lang="ko"]) .nav__list a { padding: 14px 12px; font-size: 16px; }
 }
