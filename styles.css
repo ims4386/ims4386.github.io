@@ -368,6 +368,13 @@ body.nav-open .nav-toggle__close { display: block; }
 /* translated menus are longer: collapse earlier */
 html:not([lang="ko"]) .brand__tagline { display: none; }
 html:not([lang="ko"]) .nav__list a { font-size: 13.5px; padding: 8px 9px; }
+/* headline lengths differ by language: keep every title inside two lines */
+html:not([lang="ko"]) .hero__title { font-size: clamp(30px, 3.5vw, 45px); letter-spacing: -.036em; }
+html[lang="ja"] .hero__title { font-size: clamp(31px, 3.9vw, 47px); }
+html[lang="de"] .hero__title { font-size: clamp(27px, 3.05vw, 39px); letter-spacing: -.03em; }
+html[lang="fr"] .hero__title { font-size: clamp(26px, 2.95vw, 38px); letter-spacing: -.028em; }
+html[lang="es"] .hero__title { font-size: clamp(27px, 3.05vw, 39px); }
+html:not([lang="ko"]) .hero__title .nowrap { white-space: normal; }
 
 @media (max-width: 1240px) {
   html:not([lang="ko"]) .nav {
@@ -590,7 +597,7 @@ html:not([lang="ko"]) .nav__list a { font-size: 13.5px; padding: 8px 9px; }
   border-radius: var(--radius-sm);
   margin-top: 12px;
 }
-.spec__tag { width: 100%; max-width: 260px; height: auto; }
+.spec__tag { width: 100%; max-width: 286px; height: auto; }
 .spec__cmyk {
   position: absolute;
   left: 10px;
@@ -665,25 +672,20 @@ html:not([lang="ko"]) .nav__list a { font-size: 13.5px; padding: 8px 9px; }
   letter-spacing: .2em;
   transform: rotate(-4deg);
 }
-.spec__badge {
-  position: absolute;
-  display: inline-flex;
+.spec__caption {
+  display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 40px;
-  background: #fff;
-  box-shadow: var(--shadow);
-  font-size: 10.5px;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 0 2px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: .1em;
-  color: var(--ink-700);
-  white-space: nowrap;
+  letter-spacing: .14em;
+  color: var(--muted);
 }
-.spec__badge .icon { font-size: 13px; color: var(--emerald); stroke-width: 2; }
-.spec__badge--a { top: -10px; left: -18px; }
-.spec__badge--b { bottom: 26px; right: -18px; }
+.spec__caption span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.spec__caption .icon { font-size: 12px; stroke-width: 2.2; color: var(--emerald); }
 
 /* ---------------------------------------------------------
    07. Section shell
@@ -795,6 +797,7 @@ html:not([lang="ko"]) .nav__list a { font-size: 13.5px; padding: 8px 9px; }
 }
 .wt__diagram-frame::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
 .wt__diagram-frame::after { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+.wt__diagram-frame { display: flex; align-items: center; justify-content: center; }
 .wt__diagram-frame img { width: 100%; height: auto; }
 .wt__diagram figcaption {
   margin-top: 14px;
@@ -1317,16 +1320,7 @@ html:not([lang="ko"]) .nav__list a { font-size: 13.5px; padding: 8px 9px; }
 }
 .step h3 { font-size: 17.5px; margin-bottom: 8px; letter-spacing: -.022em; }
 .step p { font-size: 14px; line-height: 1.72; color: var(--text); }
-.step::after {
-  content: "";
-  position: absolute;
-  top: 54px;
-  right: -20px;
-  width: 20px;
-  height: 1px;
-  background: var(--line-strong);
-}
-.step:last-child::after { display: none; }
+
 
 /* ---------------------------------------------------------
    13. FAQ
@@ -1863,7 +1857,6 @@ body.is-locked { overflow: hidden; }
   .header-actions { margin-left: auto; }
   .faq-item { grid-template-columns: 1fr; gap: 10px; }
   .steps { grid-template-columns: 1fr; }
-  .step::after { display: none; }
 }
 
 @media (max-width: 780px) {
