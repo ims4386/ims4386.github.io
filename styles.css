@@ -765,7 +765,15 @@ html:not([lang="ko"]) .hero__title .nowrap { white-space: normal; }
   letter-spacing: -.04em;
   color: #fff;
 }
-.wt__title span { display: block; font-size: .52em; letter-spacing: .02em; font-weight: 600; color: var(--emerald-300); margin-top: 8px; }
+.wt__title span {
+  display: block;
+  margin-top: 14px;
+  font-size: .33em;
+  font-weight: 600;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--emerald-300);
+}
 .wt__lead { font-size: 16.5px; line-height: 1.82; color: #B4C0D2; max-width: 39em; }
 
 .wt__showcase {
